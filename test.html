@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hacker Animation</title>
+
+<style>
+body{
+    background:black;
+    color:#00ff00;
+    font-family: "Courier New", monospace;
+    font-size:28px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+#text::after{
+    content:"|";
+    animation: blink 1s infinite;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0;}
+    100%{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="text"></div>
+
+<script>
+let message = "ACCESS GRANTED... YOUR DEVICE IS HACKED BY NAJAMI HACKERS GROUP CALLED NK";
+let i = 0;
+let speed = 100;
+
+function typeWriter(){
+    if(i < message.length){
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+    }
+}
+
+typeWriter();
+</script>
+
+</body>
+</html>
